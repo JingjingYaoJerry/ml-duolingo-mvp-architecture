@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ml-duolingo.local/schemas/exercises/mcq.json",
+  "title": "MultipleChoiceExercise",
+  "type": "object",
+  "required": ["type", "prompt", "choices", "correctIndex"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "mcq" },
+    "prompt": { "type": "string", "minLength": 1 },
+    "choices": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string" }
+    },
+    "correctIndex": { "type": "integer", "minimum": 0 },
+    "explanation": { "type": "string" }
+  }
+}

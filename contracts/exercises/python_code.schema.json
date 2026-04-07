@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ml-duolingo.local/schemas/exercises/python_code.json",
+  "title": "PythonCodeExercise",
+  "type": "object",
+  "required": ["type", "prompt", "starterCode", "testHarness"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "python_code" },
+    "prompt": { "type": "string", "minLength": 1 },
+    "starterCode": { "type": "string" },
+    "runtimeProfile": {
+      "type": "string",
+      "description": "Pinned dependency set identifier for the sandbox worker.",
+      "default": "default"
+    },
+    "testHarness": {
+      "type": "object",
+      "required": ["hiddenTests"],
+      "additionalProperties": false,
+      "properties": {
+        "hiddenTests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["assertion"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "assertion": {
+                "type": "string",
+                "description": "Python expression evaluated after user code; must be truthy for pass."
+              }
+            }
+          }
+        },
+        "timeoutSeconds": { "type": "number", "minimum": 0.5, "maximum": 30, "default": 5 }
+      }
+    }
+  }
+}

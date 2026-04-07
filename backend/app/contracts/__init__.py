@@ -1,0 +1,1 @@
+# Exercise contract validation
